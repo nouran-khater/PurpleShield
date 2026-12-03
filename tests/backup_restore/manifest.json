@@ -1,0 +1,22 @@
+{
+  "C:\\PurpleShield\\test_area\\notes.txt.locked_sim": {
+    "original_path": "C:\\PurpleShield\\test_area\\notes.txt",
+    "backup_file": "orig_1_notes.txt.b64"
+  },
+  "C:\\PurpleShield\\test_area\\notes.txt - Copy.locked_sim": {
+    "original_path": "C:\\PurpleShield\\test_area\\notes.txt - Copy",
+    "backup_file": "orig_2_notes.txt - Copy.b64"
+  },
+  "C:\\PurpleShield\\test_area\\report.csv.locked_sim": {
+    "original_path": "C:\\PurpleShield\\test_area\\report.csv",
+    "backup_file": "orig_3_report.csv.b64"
+  },
+  "C:\\PurpleShield\\test_area\\sample.log.locked_sim": {
+    "original_path": "C:\\PurpleShield\\test_area\\sample.log",
+    "backup_file": "orig_4_sample.log.b64"
+  },
+  "C:\\PurpleShield\\test_area\\sample.log - Copy.locked_sim": {
+    "original_path": "C:\\PurpleShield\\test_area\\sample.log - Copy",
+    "backup_file": "orig_5_sample.log - Copy.b64"
+  }
+}

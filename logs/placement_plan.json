@@ -1,0 +1,50 @@
+{
+  "mode": "dynamic",
+  "selected_targets": [
+    {
+      "folder": "C:\\PurpleShield\\test_area\\folder_b",
+      "score": 70,
+      "eligible": true,
+      "reason": "active files (6) (+35), diverse types (4) (+25), shallow depth (1) (+10)",
+      "file_count": 6,
+      "extensions": [
+        "csv",
+        "pdf",
+        "sqlite",
+        "txt"
+      ]
+    },
+    {
+      "folder": "C:\\PurpleShield\\test_area\\decoys_demo",
+      "score": 55,
+      "eligible": true,
+      "reason": "light files (4) (+20), diverse types (3) (+25), shallow depth (1) (+10)",
+      "file_count": 4,
+      "extensions": [
+        "csv",
+        "sqlite",
+        "txt"
+      ]
+    },
+    {
+      "folder": "C:\\PurpleShield\\test_area\\folder_a",
+      "score": 35,
+      "eligible": true,
+      "reason": "light files (1) (+20), 1 file type (+5), shallow depth (1) (+10)",
+      "file_count": 1,
+      "extensions": [
+        "txt"
+      ]
+    },
+    {
+      "folder": "C:\\PurpleShield\\test_area\\folder_c",
+      "score": 35,
+      "eligible": true,
+      "reason": "light files (1) (+20), 1 file type (+5), shallow depth (1) (+10)",
+      "file_count": 1,
+      "extensions": [
+        "log"
+      ]
+    }
+  ]
+}

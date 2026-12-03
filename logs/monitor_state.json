@@ -1,0 +1,44 @@
+{
+  "hp_001": {
+    "path": "C:\\PurpleShield\\test_area\\folder_c\\Project_Notes.txt",
+    "status": "present",
+    "size": 259,
+    "mtime": 1796065554.080255,
+    "sha256": "6b1bb9317e1c89e7092095148abbeae8aceeb5f35ca63e07b1f05b3fdfc88be4"
+  },
+  "hp_002": {
+    "path": "C:\\PurpleShield\\test_area\\folder_c\\Meeting_Summary.txt",
+    "status": "present",
+    "size": 150,
+    "mtime": 1796065554.077583,
+    "sha256": "0015fab6a238ba6a8601cc347e70aefe51b64dc5cb5481423a998285ed257643"
+  },
+  "hp_003": {
+    "path": "C:\\PurpleShield\\test_area\\folder_c\\contacts_backup.sqlite",
+    "status": "present",
+    "size": 8192,
+    "mtime": 1796065509.217915,
+    "sha256": "06fa48bf2bbeefc3399a557a39170f5fc45ed824e4850a4aacaebdac6d75c31b"
+  },
+  "hp_004": {
+    "path": "C:\\PurpleShield\\test_area\\folder_a\\invoices_archive.sqlite",
+    "status": "present",
+    "size": 8233,
+    "mtime": 1796066817.846865,
+    "sha256": "d5baa228eca038030a2b73c697324c20c84e2d61317c64e13f939427c9db4b8a"
+  },
+  "hp_009": {
+    "path": "C:\\PurpleShield\\test_area\\decoys_demo\\Vendor_Contract.pdf",
+    "status": "present",
+    "size": 600,
+    "mtime": 1796065531.038912,
+    "sha256": "0e4e9f443f9de8b5f1b9191b75ef5de31dfc3545a01d3688830179583d653391"
+  },
+  "hp_010": {
+    "path": "C:\\PurpleShield\\test_area\\folder_a\\contacts_cache.sqlite",
+    "status": "present",
+    "size": 12347,
+    "mtime": 1796314418.3079872,
+    "sha256": "e3e3bd5ec3090e544f28b615b9eb0f8af516fd1e9f03d83c97b10561250ad29d"
+  }
+}

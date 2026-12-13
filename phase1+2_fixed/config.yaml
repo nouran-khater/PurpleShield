@@ -1,0 +1,22 @@
+# PurpleShield configuration. ALL paths here are relative to the project folder.
+# Thresholds live HERE, never hard-coded in the code.
+schema_version: 1
+
+# ---------------- Phase 1: Agent ----------------
+watch_paths:
+  - 'test_area'
+log_path: 'logs/events.jsonl'
+rotate_mb: 5
+debounce_seconds: 1.0
+self_ignore:                     # the agent never monitors these (prevents feedback loops)
+  - 'logs'
+  - 'agent'
+  - 'honeypot'
+  - 'venv'
+  - '.git'
+  - '.pytest_tmp'
+process_poll_seconds: 1.0        # how often to scan running processes
+guess_confidence: 0.2            # confidence of the weak "top writer" guess
+queue_max: 20000                 # max pending events before dropping (dropped is counted)
+watch_buffer_bytes: 1048576      # Windows: bigger buffer for file-change bursts (default 64 KB)
+baseline_print_seconds: 30       # how often main.py prints CPU/RAM/backlog

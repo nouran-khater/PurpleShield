@@ -1,0 +1,4 @@
+# Optional: lets honeypot_generator.py create REAL .docx / .xlsx / .pdf decoys (otherwise it falls back to .txt/.csv)
+python-docx
+openpyxl
+fpdf2

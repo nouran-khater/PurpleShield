@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.pytest_tmp/
+
+# runtime data (kept out of git; the folders exist via .gitkeep)
+logs/*
+!logs/.gitkeep
+test_area/*
+!test_area/.gitkeep
+honeypot/backup_restore/

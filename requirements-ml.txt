@@ -1,0 +1,5 @@
+# Phase 3 (detection + ML). Kept separate so the core still installs if these fail on a very new Python.
+scikit-learn>=1.4
+pandas>=2.1
+numpy>=1.26
+joblib>=1.3

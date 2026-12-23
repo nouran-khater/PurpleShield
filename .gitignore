@@ -1,4 +1,17 @@
 venv/
-logs/
 __pycache__/
 *.pyc
+.pytest_cache/
+.pytest_tmp/
+
+# runtime data (kept out of git; the folders exist via .gitkeep)
+logs/*
+!logs/.gitkeep
+test_area/*
+!test_area/.gitkeep
+honeypot/backup_restore/
+
+# Phase 3: raw run metadata and trained models stay local (models are re-created from datasets/dataset.csv with fixed seeds)
+datasets/runs/
+models/*
+!models/.gitkeep

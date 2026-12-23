@@ -1,7 +1,0 @@
-CONFIDENTIAL - INTERNAL DRAFT
-Document: Project Notes
-Department: Operations & Planning
-Summary:
-- Quarterly milestone review pending sign-off.
-- Vendor SLA renewal notes attached for internal reference.
-- Do not distribute outside internal workspace.

@@ -23,3 +23,13 @@ Status: FIXED, OPEN (to do), LIMIT (inherent to the approach, goes into the repo
 | 18 | Agent CPU reaches about one full core during a 1000-file burst (idle is 1-2 percent) | BASELINE.md | OPEN, cause not measured |
 | 19 | The agent runs in user mode: ransomware with admin rights could stop it or delete the log | n/a | LIMIT |
 | 20 | All data is simulated; no real ransomware is used (on purpose) | n/a | LIMIT. Report accuracy as "on the simulator" |
+| 21 | File reads are invisible to the agent, so data theft by reading cannot be seen (only a big archive appearing) | OS behaviour | LIMIT. Alerts say "possible" |
+| 22 | Entropy cannot be used for already-compressed formats (.docx, .xlsx, .jpg ...) and there is no baseline for old files | design | LIMIT. See docs/PHASE3.md |
+| 23 | A legitimate updater that rewrites many files looks like mass modification | benign_updater_like scenario | OPEN: needs the Phase 4 allow-list; the process identity is not trusted |
+| 24 | Detection thresholds and weights are initial guesses tuned on simulated data | n/a | LIMIT. Report as "on the simulator" |
+| 25 | Measuring entropy costs CPU during bursts (on the Linux test box: about 39 percent vs 13 percent average for 1000 files, with no lag) | load test | CHECK on the VM; if the agent starts lagging lower `entropy.sample_bytes` or set `entropy.enabled: false` |
+| 26 | The data-staging indicator depends on the file size seen in events; a very fast archive write may be seen only partly | simulator | LIMIT |
+| 27 | Window-level detection says "this window is an attack", but a fast attack (150 files in 1-2 s) is already over when a 10 s window closes; stopping it in time is a Phase 5 problem (shorter windows, decoy-first alerts) | evaluation | OPEN (Phase 5) |
+| 28 | Reading a file for entropy made Windows refuse other programs' rename/delete of that file (WinError 32) | load test on the VM | FIXED: files are opened with FILE_SHARE_DELETE. Untested by unit tests (Windows only): check `Blocked by another program` stays 0 in the load test |
+| 29 | Pair B's monitor hashes decoy files with a normal open(), which can briefly block a rename/delete of a decoy | code review | OPEN (Pair B): same fix as #28 |
+

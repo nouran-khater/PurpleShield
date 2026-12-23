@@ -20,6 +20,7 @@ Validate a log with:  `python -m agent.schema logs\events.jsonl`
 | filename | string | |
 | extension | string | lower-case, with the dot (`.txt`) or empty |
 | size | int or null | null when the file is gone (deleted) |
+| entropy | number or null | optional. Shannon entropy (0..8) of the first 16 KB; only for created/modified/moved files of at least 1 KB whose extension is not in `entropy.skip_extensions` |
 | process | object or null | **weak evidence, see below** |
 
 ## Process object

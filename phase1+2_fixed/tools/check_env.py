@@ -3,6 +3,7 @@ import importlib
 import sys
 
 CORE = [("watchdog", "watchdog"), ("psutil", "psutil"), ("yaml", "PyYAML"), ("pytest", "pytest")]
+ML = [("sklearn", "scikit-learn"), ("pandas", "pandas"), ("numpy", "numpy"), ("joblib", "joblib")]
 OPTIONAL = [("docx", "python-docx"), ("openpyxl", "openpyxl"), ("fpdf", "fpdf2")]
 
 
@@ -21,6 +22,7 @@ def check(group, title, required):
 
 print(f"Python {sys.version.split()[0]}  on  {sys.platform}")
 bad = check(CORE, "Core (requirements.txt)", True)
+bad += check(ML, "Phase 3 ML (requirements-ml.txt)", True)
 check(OPTIONAL, "Optional real decoys (requirements-decoys.txt)", False)
 print("\nRESULT:", "all required packages found" if not bad else
       f"{bad} required package(s) missing. Run: pip install -r requirements.txt")

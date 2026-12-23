@@ -19,4 +19,9 @@ def load_config(path=None):
     cfg["watch_paths"] = [_abs(p) for p in cfg["watch_paths"]]
     cfg["self_ignore"] = [_abs(p) for p in cfg["self_ignore"]]
     cfg["log_path"] = _abs(cfg["log_path"])
+    det = cfg.get("detection")
+    if det:                                           # Phase 3 paths
+        for key in ("model_dir", "dataset_dir", "decision_log"):
+            if key in det:
+                det[key] = _abs(det[key])
     return cfg

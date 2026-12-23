@@ -2,6 +2,8 @@ import os, time, uuid, queue, threading, traceback
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 
+from agent.entropy import file_entropy
+
 ACTIONS = {"created", "modified", "deleted", "moved"}
 
 
@@ -30,6 +32,11 @@ class Handler(FileSystemEventHandler):
         self.ignore = [_norm(p) for p in cfg["self_ignore"]]
         self.last_modify = {}
         self._last_prune = time.time()
+        ent = cfg.get("entropy", {}) or {}
+        self.entropy_on = ent.get("enabled", True)
+        self.entropy_bytes = ent.get("sample_bytes", 16384)
+        self.entropy_min_size = ent.get("min_size", 1024)
+        self.entropy_skip = {e.lower() for e in ent.get("skip_extensions", [])}
         self.q = queue.Queue(maxsize=cfg.get("queue_max", 20000))
         self.dropped = 0
         self._stop = False
@@ -81,6 +88,10 @@ class Handler(FileSystemEventHandler):
             size = os.path.getsize(final)
         except OSError:
             size = None
+        entropy = None
+        if self.entropy_on and action in ("created", "modified", "moved") and size and size >= self.entropy_min_size:
+            if os.path.splitext(final)[1].lower() not in self.entropy_skip:   # already-compressed types are skipped
+                entropy = file_entropy(final, self.entropy_bytes)
         proc, conf, method = (None, 0.0, "none") if action == "deleted" else self.procmon.attribute(final)
         if proc:
             proc["confidence"] = conf
@@ -92,7 +103,7 @@ class Handler(FileSystemEventHandler):
             "path": final, "old_path": path if dest else None,
             "filename": os.path.basename(final),
             "extension": os.path.splitext(final)[1].lower(), "size": size,
-            "process": proc})
+            "entropy": entropy, "process": proc})
 
     def stop(self, timeout=5.0):
         t0 = time.time()

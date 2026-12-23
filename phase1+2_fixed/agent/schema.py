@@ -37,6 +37,9 @@ def validate_event(e):
         size = e.get("size")
         if size is not None and (not isinstance(size, int) or isinstance(size, bool)):
             errs.append("size must be an integer or null")
+        ent = e.get("entropy")
+        if ent is not None and (not _is_num(ent) or not 0 <= ent <= 8):
+            errs.append("entropy must be a number between 0 and 8, or null")
     elif et == "process":
         if e.get("action") not in PROC_ACTIONS:
             errs.append(f"process action must be one of {sorted(PROC_ACTIONS)}")

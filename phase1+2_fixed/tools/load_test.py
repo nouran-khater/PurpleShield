@@ -20,6 +20,7 @@ import psutil
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from agent.config import load_config          # noqa: E402
+from simulator.files import RETRY_STATS, retry_io   # noqa: E402
 
 
 def find_agent_procs():
@@ -101,16 +102,18 @@ def main():
     sampler.start()
 
     t0 = time.monotonic()
-    names = [os.path.join(a.folder, f"f_{i:04d}.txt") for i in range(a.files)]
-    for n in names:                                   # 1) create
-        with open(n, "w", encoding="utf-8") as f:
-            f.write("original content\n")
+    names = [os.path.join(a.folder, f"f_{i:04d}.dat") for i in range(a.files)]
+    def _write(path, data):
+        with open(path, "wb") as f:
+            f.write(data)
+
+    for n in names:                                   # 1) create (4 KB: big enough for the agent to measure entropy)
+        retry_io(_write, n, b"original content\n" * 256)
     time.sleep(1.2)                                   # let the 1s debounce expire
-    for n in names:                                   # 2) modify
-        with open(n, "a", encoding="utf-8") as f:
-            f.write("changed\n")
+    for n in names:                                   # 2) modify (looks encrypted: the agent computes its entropy)
+        retry_io(_write, n, os.urandom(4096))
     for n in names:                                   # 3) rename (extension change)
-        os.rename(n, n.replace(".txt", ".locked_test"))
+        retry_io(os.rename, n, n.replace(".dat", ".locked_test"))
     t_ops_end = time.monotonic()
     ops_seconds = (t_ops_end - t0) - 1.2
     print(f"[*] Operations finished in {ops_seconds:.2f}s. Waiting for the agent to log all renames...")
@@ -132,6 +135,7 @@ def main():
     print(f"  Renames logged        : {len(moved)} / {a.files}")
     print(f"  Time to log last op   : {drain:.2f}s  (0 = agent kept up)")
     print(f"  Events by action      : {counts}")
+    print(f"  Blocked by another program (retried): {RETRY_STATS['retries']}   (should be 0; more means something held our files)")
     print(f"  Agent CPU avg / max   : {sum(cpu)/len(cpu):.1f}% / {max(cpu):.1f}%")
     print("---------------------------\n")
 
